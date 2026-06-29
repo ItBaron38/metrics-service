@@ -25,7 +25,12 @@ REST-сервис для приема и агрегации метрик с по
 ./gradlew bootRun
 ```
 
-**Для Windows:**
+**Для Windows (PowerShell / IDE Terminal):**
+```powershell
+.\gradlew.bat bootRun
+```
+
+**Для Windows (Command Prompt / cmd.exe):**
 ```cmd
 gradlew.bat bootRun
 ```
