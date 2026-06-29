@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: metrics-service
+
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:metricsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      adjust-dates-to-context-time-zone: false
+
+# Custom Application Properties
+app:
+  jwt:
+    # Base64-encoded HMAC-SHA256 key (at least 256 bits).
+    secret: ${JWT_SECRET:dGhpcy1pcy1hLXNlY3VyZS1hbmQtc3Ryb25nLXNlY3JldC1rZXktZm9yLWp3dC1zaWduaW5nLTI1Ni1iaXRz}
+    # Expiration: 24 hours (86400000 ms)
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  rate-limit:
+    client-limit-per-second: ${RATE_LIMIT_CLIENT:10}
+    global-post-limit-per-second: ${RATE_LIMIT_GLOBAL:1000}
+    cache-ttl-hours: ${RATE_LIMIT_CACHE_TTL_HOURS:1}
+    cache-max-size: ${RATE_LIMIT_CACHE_MAX_SIZE:100000}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
